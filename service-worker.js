@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'samy-portfolio-v6.8-intro-video';
+const CACHE_VERSION = 'samy-portfolio-cv-20261229';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const CORE_ASSETS = [
   './',

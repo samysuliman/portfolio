@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html dir="rtl" lang="ar">
+<html dir="ltr" lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -19,7 +19,7 @@
 <meta property="og:locale" content="ar_AR"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <meta name="twitter:image" content="https://samysuliman.github.io/portfolio/assets/og-card.jpg?v=2"/>
-<title>سامي سليمان | الملف المهني والمكتبة التعليمية</title>
+<title>Samy Suliman | Professional Portfolio</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700;800&amp;family=Noto+Kufi+Arabic:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
@@ -45,6 +45,8 @@ button{font:inherit}
 .hero{background:radial-gradient(circle at 10% 15%,rgba(217,174,84,.13),transparent 33%),linear-gradient(135deg,#fffdf8,#f6f0e5);color:var(--ink);padding:64px 0 76px}
 .hero-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:58px;align-items:center;direction:ltr}
 .hero-content{direction:rtl;text-align:right}
+body.english .hero-content{direction:ltr;text-align:left}
+@media(max-width:620px){body.english .hero-content{text-align:center}}
 .kicker{display:inline-block;color:#b7831f;font-weight:800;font-size:22px;line-height:1.5;margin-bottom:2px}
 h1{font-size:clamp(42px,5.1vw,62px);line-height:1.08;margin:8px 0 8px;color:var(--green)}
 .role{font-size:clamp(19px,2.4vw,27px);margin:0 0 13px}
@@ -810,7 +812,7 @@ body.english .academy-card-arrow{transform:rotate(180deg)}
 <link href="assets/pwa.css" rel="stylesheet"/>
 <link href="assets/tour.css?v=4.5" rel="stylesheet">
 </link></head>
-<body>
+<body class="english">
 <nav aria-label="Primary navigation" class="nav">
 <div class="container nav-inner">
 <div class="nav-profile">
@@ -818,10 +820,10 @@ body.english .academy-card-arrow{transform:rotate(180deg)}
 <a class="brand" href="#top"><span class="ar">سامي سليمان</span><span class="en">Samy Suliman</span></a>
 </div>
 <div class="nav-actions">
-<a class="nav-cv ar" href="assets/samy-suliman-cv-ar.pdf" rel="noopener noreferrer" target="_blank">السيرة الذاتية</a>
-<a class="nav-cv en" href="assets/samy-suliman-cv-en.pdf" rel="noopener noreferrer" target="_blank">CV</a>
-<button aria-label="تغيير اللغة" class="lang" onclick="toggleLang()" type="button">AR / EN</button>
-<button aria-controls="mobileMenu" aria-expanded="false" aria-label="فتح القائمة" class="menu-toggle" id="menuToggle" type="button">
+<a class="nav-cv ar" href="assets/samy-suliman-cv-ar.pdf?v=20261229" rel="noopener noreferrer" target="_blank">السيرة الذاتية</a>
+<a class="nav-cv en" href="assets/samy-suliman-cv-en.pdf?v=20261229" rel="noopener noreferrer" target="_blank">CV</a>
+<button aria-label="Switch language" class="lang" onclick="toggleLang()" type="button">AR / EN</button>
+<button aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu" class="menu-toggle" id="menuToggle" type="button">
 <span aria-hidden="true" class="menu-icon"><i></i><i></i><i></i></span>
 <b class="ar">القائمة</b><b class="en">Menu</b>
 </button>
@@ -849,8 +851,8 @@ body.english .academy-card-arrow{transform:rotate(180deg)}
 <p class="availability ar">متاح للتوظيف في المجالات التعليمية والإدارية والإشرافية</p><p class="availability en">Available for educational, administrative, and supervisory roles</p><p class="hero-copy ar">خبرة تمتد لأكثر من 20 عامًا في التعليم، تشمل تدريس التربية الإسلامية، ورئاسة قسم الدراسات الإسلامية، وتدريب المعلمين، وتأليف المواد التعليمية، والمساهمة في الجودة والاعتماد الأكاديمي.</p>
 <p class="hero-copy en">More than 20 years of experience in Islamic Studies teaching, department leadership, teacher development, educational publishing, and quality and accreditation support.</p>
 <div class="actions professional-entry-actions">
-<a class="btn secondary ar" href="assets/samy-suliman-cv-ar.pdf" rel="noopener noreferrer" target="_blank">تحميل السيرة الذاتية</a>
-<a class="btn secondary en" href="assets/samy-suliman-cv-en.pdf" rel="noopener noreferrer" target="_blank">Download CV</a>
+<a class="btn secondary ar" href="assets/samy-suliman-cv-ar.pdf?v=20261229" rel="noopener noreferrer" target="_blank">تحميل السيرة الذاتية</a>
+<a class="btn secondary en" href="assets/samy-suliman-cv-en.pdf?v=20261229" rel="noopener noreferrer" target="_blank">Download CV</a>
 <button class="btn primary tour-start ar" data-open-tour="" type="button">تعرّف عليّ في دقيقتين</button>
 <button class="btn primary tour-start en" data-open-tour="" type="button">Meet me in 2 minutes</button>
 <button class="btn primary intro-video-btn iv-off ar" data-open-intro="" type="button">▶ شاهد الفيديو التعريفي</button>
@@ -1265,6 +1267,8 @@ function toggleLang(){
  document.title=english?'Samy Suliman | Professional Portfolio':'سامي سليمان | الملف المهني والمكتبة التعليمية';
  const btn=document.getElementById('menuToggle');
  if(btn) btn.setAttribute('aria-label',english?'Open menu':'فتح القائمة');
+ const langBtn=document.querySelector('button.lang');
+ if(langBtn) langBtn.setAttribute('aria-label',english?'Switch language':'تغيير اللغة');
 }
 const menuToggleButton=document.getElementById('menuToggle');
 if(menuToggleButton){
